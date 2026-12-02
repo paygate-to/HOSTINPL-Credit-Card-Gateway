@@ -41,6 +41,14 @@ class payController extends Controller {
 
     if($this->request->server['REQUEST_METHOD'] == 'POST') {
         if($this->config->paygatehosted == 1) {
+            // Your own PayGate connection is required: the shared api.paygate.to / checkout.paygate.to no longer accept payments
+            $apiHost = $this->paygateApiHost();
+            $checkoutHost = $this->paygateCheckoutHost();
+            if ($apiHost === '' || $checkoutHost === '') {
+                $this->data['status'] = "error";
+                $this->data['error'] = "Платежная система ещё не настроена. Выберите другой способ оплаты или свяжитесь с нами.";
+                return json_encode($this->data);
+            }
             $amount = number_format($this->request->post['ammount'], 2, '.', '');
             $walletAddress = $this->config->paygatehosted_wallet;
             $userId = $this->user->getId();
@@ -57,7 +65,7 @@ class payController extends Controller {
             $callbackUrl = "http://" . $_SERVER['HTTP_HOST'] . "/result/paygatehosted?invoice_id=" . $invId;
             
             // Generate payment wallet
-            $walletResponse = file_get_contents('https://api.paygate.to/control/wallet.php?address=' . $walletAddress .'&callback=' . urlencode($callbackUrl));
+            $walletResponse = file_get_contents('https://' . $apiHost . '/control/wallet.php?address=' . $walletAddress .'&callback=' . urlencode($callbackUrl));
             $walletData = json_decode($walletResponse, true);
             
             if (!$walletData || !isset($walletData['address_in'])) {
@@ -66,7 +74,7 @@ class payController extends Controller {
                 return json_encode($this->data);
             }
             
-           $paymentUrl = 'https://checkout.paygate.to/pay.php?address=' . $walletData['address_in'] . '&amount=' . $amount . '&email=' . urlencode($email) . '&currency=USD';
+           $paymentUrl = 'https://' . $checkoutHost . '/pay.php?address=' . $walletData['address_in'] . '&amount=' . $amount . '&email=' . urlencode($email) . '&currency=USD' . '&domain=' . rawurlencode($checkoutHost);
             
             $this->data['status'] = "success";
             $this->data['url'] = $paymentUrl;
@@ -95,6 +103,14 @@ public function moonpay() {
 
     if($this->request->server['REQUEST_METHOD'] == 'POST') {
         if($this->config->moonpay == 1) {
+            // Your own PayGate connection is required: the shared api.paygate.to / checkout.paygate.to no longer accept payments
+            $apiHost = $this->paygateApiHost();
+            $checkoutHost = $this->paygateCheckoutHost();
+            if ($apiHost === '' || $checkoutHost === '') {
+                $this->data['status'] = "error";
+                $this->data['error'] = "Платежная система ещё не настроена. Выберите другой способ оплаты или свяжитесь с нами.";
+                return json_encode($this->data);
+            }
             $amount = number_format($this->request->post['ammount'], 2, '.', '');
             $walletAddress = $this->config->moonpay_wallet;
             $userId = $this->user->getId();
@@ -111,7 +127,7 @@ public function moonpay() {
             $callbackUrl = "http://" . $_SERVER['HTTP_HOST'] . "/result/moonpay?invoice_id=" . $invId;
             
             // Generate payment wallet
-            $walletResponse = file_get_contents('https://api.paygate.to/control/wallet.php?address=' . $walletAddress .'&callback=' . urlencode($callbackUrl));
+            $walletResponse = file_get_contents('https://' . $apiHost . '/control/wallet.php?address=' . $walletAddress .'&callback=' . urlencode($callbackUrl));
             $walletData = json_decode($walletResponse, true);
             
             if (!$walletData || !isset($walletData['address_in'])) {
@@ -120,7 +136,7 @@ public function moonpay() {
                 return json_encode($this->data);
             }
             
-           $paymentUrl = 'https://checkout.paygate.to/process-payment.php?address=' . $walletData['address_in'] . '&amount=' . $amount . '&provider=moonpay&email=' . urlencode($email) . '&currency=USD';
+           $paymentUrl = 'https://' . $checkoutHost . '/process-payment.php?address=' . $walletData['address_in'] . '&amount=' . $amount . '&provider=moonpay&email=' . urlencode($email) . '&currency=USD';
             
             $this->data['status'] = "success";
             $this->data['url'] = $paymentUrl;
@@ -149,6 +165,14 @@ public function mercuryo() {
 
     if($this->request->server['REQUEST_METHOD'] == 'POST') {
         if($this->config->mercuryo == 1) {
+            // Your own PayGate connection is required: the shared api.paygate.to / checkout.paygate.to no longer accept payments
+            $apiHost = $this->paygateApiHost();
+            $checkoutHost = $this->paygateCheckoutHost();
+            if ($apiHost === '' || $checkoutHost === '') {
+                $this->data['status'] = "error";
+                $this->data['error'] = "Платежная система ещё не настроена. Выберите другой способ оплаты или свяжитесь с нами.";
+                return json_encode($this->data);
+            }
             $amount = number_format($this->request->post['ammount'], 2, '.', '');
             $walletAddress = $this->config->mercuryo_wallet;
             $userId = $this->user->getId();
@@ -165,7 +189,7 @@ public function mercuryo() {
             $callbackUrl = "http://" . $_SERVER['HTTP_HOST'] . "/result/mercuryo?invoice_id=" . $invId;
             
             // Generate payment wallet
-            $walletResponse = file_get_contents('https://api.paygate.to/control/wallet.php?address=' . $walletAddress .'&callback=' . urlencode($callbackUrl));
+            $walletResponse = file_get_contents('https://' . $apiHost . '/control/wallet.php?address=' . $walletAddress .'&callback=' . urlencode($callbackUrl));
             $walletData = json_decode($walletResponse, true);
             
             if (!$walletData || !isset($walletData['address_in'])) {
@@ -174,7 +198,7 @@ public function mercuryo() {
                 return json_encode($this->data);
             }
             
-           $paymentUrl = 'https://checkout.paygate.to/process-payment.php?address=' . $walletData['address_in'] . '&amount=' . $amount . '&provider=mercuryo&email=' . urlencode($email) . '&currency=USD';
+           $paymentUrl = 'https://' . $checkoutHost . '/process-payment.php?address=' . $walletData['address_in'] . '&amount=' . $amount . '&provider=mercuryo&email=' . urlencode($email) . '&currency=USD';
             
             $this->data['status'] = "success";
             $this->data['url'] = $paymentUrl;
@@ -203,6 +227,14 @@ public function alchemypay() {
 
     if($this->request->server['REQUEST_METHOD'] == 'POST') {
         if($this->config->alchemypay == 1) {
+            // Your own PayGate connection is required: the shared api.paygate.to / checkout.paygate.to no longer accept payments
+            $apiHost = $this->paygateApiHost();
+            $checkoutHost = $this->paygateCheckoutHost();
+            if ($apiHost === '' || $checkoutHost === '') {
+                $this->data['status'] = "error";
+                $this->data['error'] = "Платежная система ещё не настроена. Выберите другой способ оплаты или свяжитесь с нами.";
+                return json_encode($this->data);
+            }
             $amount = number_format($this->request->post['ammount'], 2, '.', '');
             $walletAddress = $this->config->alchemypay_wallet;
             $userId = $this->user->getId();
@@ -219,7 +251,7 @@ public function alchemypay() {
             $callbackUrl = "http://" . $_SERVER['HTTP_HOST'] . "/result/alchemypay?invoice_id=" . $invId;
             
             // Generate payment wallet
-            $walletResponse = file_get_contents('https://api.paygate.to/control/wallet.php?address=' . $walletAddress .'&callback=' . urlencode($callbackUrl));
+            $walletResponse = file_get_contents('https://' . $apiHost . '/control/wallet.php?address=' . $walletAddress .'&callback=' . urlencode($callbackUrl));
             $walletData = json_decode($walletResponse, true);
             
             if (!$walletData || !isset($walletData['address_in'])) {
@@ -228,7 +260,7 @@ public function alchemypay() {
                 return json_encode($this->data);
             }
             
-           $paymentUrl = 'https://checkout.paygate.to/process-payment.php?address=' . $walletData['address_in'] . '&amount=' . $amount . '&provider=alchemypay&email=' . urlencode($email) . '&currency=USD';
+           $paymentUrl = 'https://' . $checkoutHost . '/process-payment.php?address=' . $walletData['address_in'] . '&amount=' . $amount . '&provider=alchemypay&email=' . urlencode($email) . '&currency=USD';
             
             $this->data['status'] = "success";
             $this->data['url'] = $paymentUrl;
@@ -259,6 +291,38 @@ public function alchemypay() {
 			$result = "Укажите сумму от 10 до 5000 рублей!";
 		}
 		return $result;
+	}
+
+	/**
+	 * API host: your dedicated PayGate API endpoint (api-….paygate.to) or your own API domain
+	 * ('paygate_api_domain' in config.php). '' when not set or a shared PayGate address.
+	 */
+	private function paygateApiHost() {
+		$host = $this->paygateCleanHost(isset($this->config->paygate_api_domain) ? $this->config->paygate_api_domain : '');
+		if (preg_match('/^api-(?:[a-z0-9]{1,34}-)?[0-9a-f]{24}\.paygate\.to$/', $host)) {
+			return $host;
+		}
+		return $this->paygateIsPaygateHost($host) ? '' : $host;
+	}
+
+	/**
+	 * Your own checkout domain ('paygate_checkout_domain' in config.php). PayGate addresses such as
+	 * checkout.paygate.to are not accepted: '' when not set.
+	 */
+	private function paygateCheckoutHost() {
+		$host = $this->paygateCleanHost(isset($this->config->paygate_checkout_domain) ? $this->config->paygate_checkout_domain : '');
+		return $this->paygateIsPaygateHost($host) ? '' : $host;
+	}
+
+	private function paygateCleanHost($value) {
+		$host = strtolower(trim((string) $value));
+		$host = preg_replace('#^https?://#', '', $host);
+		$host = rtrim(explode('/', $host, 2)[0], '.');
+		return preg_match('/^(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/', $host) ? $host : '';
+	}
+
+	private function paygateIsPaygateHost($host) {
+		return $host === 'paygate.to' || $host === 'paygate.sbs' || (bool) preg_match('/\.paygate\.(to|sbs)$/', $host);
 	}
 }
 ?>

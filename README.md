@@ -10,9 +10,11 @@ HOSTINPL 5.6 accept Credit/Debit cards Visa - Mastercard instantly without sign 
 ### Installation Instructions
 
 * In your `application/config.php`
-* Enable each gateway and set your own USDC wallet as follows:
+* Enable each gateway, set your own USDC wallet, and set your own PayGate connection (required: the shared api.paygate.to and checkout.paygate.to no longer accept payments). Get your free dedicated API endpoint and connect your checkout domain with the [custom domain guide](https://paygate.to/white-label-api-custom-domain-guide/):
 
 ```php
+'paygate_api_domain' => 'api-yourshop-1a2b3c4d5e6f7a8b9c0d1e2f.paygate.to', // your dedicated API endpoint, or your own API domain
+'paygate_checkout_domain' => 'checkout.yourdomain.com', // your own checkout domain
 'paygatehosted' => '1',
 'paygatehosted_wallet' => '0xF977814e90dA44bFA03b6295A0616a897441aceC',
 'alchemypay' => '1',
@@ -44,9 +46,11 @@ HOSTINPL 5.6 принимает кредитные/дебетовые карты
 ### Инструкции по установке
 
 * В вашем файле `application/config.php`
-* Включите каждый шлюз и установите свой собственный USDC кошелек следующим образом:
+* Включите каждый шлюз, установите свой собственный USDC кошелек и своё собственное подключение PayGate (обязательно: общие api.paygate.to и checkout.paygate.to больше не принимают платежи). Получите бесплатный выделенный API-адрес и подключите свой домен оплаты по [руководству по собственному домену](https://paygate.to/white-label-api-custom-domain-guide/):
 
 ```php
+'paygate_api_domain' => 'api-yourshop-1a2b3c4d5e6f7a8b9c0d1e2f.paygate.to', // ваш выделенный API-адрес или собственный API-домен
+'paygate_checkout_domain' => 'checkout.yourdomain.com', // ваш собственный домен оплаты
 'paygatehosted' => '1',
 'paygatehosted_wallet' => '0xF977814e90dA44bFA03b6295A0616a897441aceC',
 'alchemypay' => '1',
