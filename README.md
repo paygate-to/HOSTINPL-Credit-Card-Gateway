@@ -11,6 +11,7 @@ HOSTINPL 5.6 accept Credit/Debit cards Visa - Mastercard instantly without sign 
 
 * In your `application/config.php`
 * Enable each gateway, set your own USDC wallet, and set your own PayGate connection (required: the shared api.paygate.to and checkout.paygate.to no longer accept payments). Get your free dedicated API endpoint and connect your checkout domain with the [custom domain guide](https://paygate.to/white-label-api-custom-domain-guide/):
+* No domain name? Use the free `workers.dev` address of a Cloudflare worker as your checkout domain, for example `paygate-api.your-subdomain.workers.dev` ([no-domain setup with screenshots](https://paygate.to/white-label-api-custom-domain-guide/#no-domain)).
 
 ```php
 'paygate_api_domain' => 'api-yourshop-1a2b3c4d5e6f7a8b9c0d1e2f.paygate.to', // your dedicated API endpoint, or your own API domain
