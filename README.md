@@ -34,6 +34,7 @@ HOSTINPL 5.6 accept Credit/Debit cards Visa - Mastercard instantly without sign 
 
 * Add payment logos `/application/public/img/pay/`
 * Upload the callback files to `/application/controllers/result/`
+* Upload the `paygate` folder to `/application/paygate/` (callback signature check and PayGate's public key: only payments confirmed by PayGate are credited)
 * You can add more payment providers by following our [API DOCS](https://paygate.to/instant-payment-gateway/#postman)
 * If your currency is not USD you may need to add a currency conversion logic to the callback files or contact our support team for help.
 
@@ -70,5 +71,6 @@ HOSTINPL 5.6 принимает кредитные/дебетовые карты
 
 * Добавьте логотипы платежных систем в `/application/public/img/pay/`
 * Загрузите файлы обратного вызова в `/application/controllers/result/`
+* Загрузите папку `paygate` в `/application/paygate/` (проверка подписи обратного вызова и публичный ключ PayGate: зачисляются только платежи, подтверждённые PayGate)
 * Вы можете добавить больше платежных провайдеров, следуя нашей [API-документации](https://paygate.to/instant-payment-gateway/#postman)
 * Если ваша валюта не USD, вам может потребоваться добавить логику конвертации валют в файлы обратного вызова или обратиться в нашу службу поддержки за помощью.
